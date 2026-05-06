@@ -13,11 +13,12 @@ on:
 jobs:
   build-and-publish:
     name: Build and Publish
-    uses: cmu-sei/Crucible-Github-Actions/.github/workflows/docker-build.yaml@docker-v1
+    uses: sei-jbooz/Crucible-Github-Actions/.github/workflows/docker-build.yaml@docker-multi-arch-native
     with:
       imageName: cmusei/player-ui
       versionMode: npm
       versionFiles: package.json
+      push: "false"
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
